@@ -9,9 +9,6 @@ import { login, signup } from '../../store/authSlice';
 
 const Auth = () => {
     const [isLogin, setIsLogin] = useState(false);
-    // const handleSubmit = (values: Record<string, string>) => {
-    //     console.log(values);
-    // };
     const handleSubmit = (values: Record<string, string>) => {
     if (!isLogin) {
         dispatch(
@@ -21,16 +18,11 @@ const Auth = () => {
                 password: values.password,
             }),
         );
-
         setIsLogin(true);
-
         return;
     }
-
-    if (
-        user?.email === values.email &&
-        user?.password === values.password
-    ) {
+    
+    if ( user?.email === values.email && user?.password === values.password) {
         dispatch(
             login({
                 email: values.email,
@@ -45,7 +37,7 @@ const Auth = () => {
 };
 
 
-    const dispatch = useDispatch<AppDispatch>();
+const dispatch = useDispatch<AppDispatch>();
 const navigate = useNavigate();
 
 const user = useSelector((state: any) => state.auth.user);
@@ -57,7 +49,6 @@ const user = useSelector((state: any) => state.auth.user);
                     <h3 className="text-center mb-4">
                         {isLogin ? 'Welcome Back' : 'Create Account'}
                     </h3>
-
                     <div className="d-flex mb-4">
                         <button
                             type="button"
@@ -68,7 +59,6 @@ const user = useSelector((state: any) => state.auth.user);
                         >
                             Login
                         </button>
-
                         <button
                             type="button"
                             className={`btn w-50 ms-2 ${
@@ -94,26 +84,20 @@ const user = useSelector((state: any) => state.auth.user);
                                       confirmPassword: '',
                                   }
                         }
-                        validationSchema={
-                            isLogin ? loginSchema : signupSchema
-                        }
+                        validationSchema={isLogin ? loginSchema : signupSchema}
                         onSubmit={handleSubmit}
                     >
-                        {({ isSubmitting }) => (
+                        {({ isSubmitting}) => (
                             <Form>
                                 {!isLogin && (
                                     <div className="mb-3">
-                                        <label className="form-label">
-                                            Name
-                                        </label>
-
+                                        <label className="form-label">Name</label>
                                         <Field
                                             name="name"
                                             type="text"
                                             className="form-control"
                                             placeholder="Enter your name"
                                         />
-
                                         <ErrorMessage
                                             name="name"
                                             component="div"
@@ -123,17 +107,13 @@ const user = useSelector((state: any) => state.auth.user);
                                 )}
 
                                 <div className="mb-3">
-                                    <label className="form-label">
-                                        Email
-                                    </label>
-
+                                    <label className="form-label">Email</label>
                                     <Field
                                         name="email"
                                         type="email"
                                         className="form-control"
                                         placeholder="Enter your email"
                                     />
-
                                     <ErrorMessage
                                         name="email"
                                         component="div"
@@ -142,17 +122,13 @@ const user = useSelector((state: any) => state.auth.user);
                                 </div>
 
                                 <div className="mb-3">
-                                    <label className="form-label">
-                                        Password
-                                    </label>
-
+                                    <label className="form-label">Password</label>
                                     <Field
                                         name="password"
                                         type="password"
                                         className="form-control"
                                         placeholder="Enter your password"
                                     />
-
                                     <ErrorMessage
                                         name="password"
                                         component="div"
@@ -162,17 +138,13 @@ const user = useSelector((state: any) => state.auth.user);
 
                                 {!isLogin && (
                                     <div className="mb-3">
-                                        <label className="form-label">
-                                            Confirm Password
-                                        </label>
-
+                                        <label className="form-label">Confirm Password</label>
                                         <Field
                                             name="confirmPassword"
                                             type="password"
                                             className="form-control"
                                             placeholder="Confirm your password"
                                         />
-
                                         <ErrorMessage
                                             name="confirmPassword"
                                             component="div"
@@ -181,11 +153,7 @@ const user = useSelector((state: any) => state.auth.user);
                                     </div>
                                 )}
 
-                                <button
-                                    type="submit"
-                                    className="btn btn-primary w-100"
-                                    // disabled={isSubmitting}
-                                >
+                                <button type="submit" className="btn btn-primary w-100">
                                     {isLogin ? 'Login' : 'Create Account'}
                                 </button>
                             </Form>
